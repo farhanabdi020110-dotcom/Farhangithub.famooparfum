@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noir - Famoo Parfum</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/lightbox2@2.11.4/dist/css/lightbox.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/lightbox2@2.11.4/dist/js/lightbox-plus-jquery.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== BASE ===== */
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        /* ===== NAVBAR ===== */
+        .bg-nav {
+            background-color: #1a1a1a;
+        }
+        .navbar-brand {
+            color: #f5c842 !important;
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+        .nav-link {
+            color: #ddd !important;
+            transition: color 0.2s;
+        }
+        .nav-link:hover,
+        .nav-link.active {
+            color: #f5c842 !important;
+        }
+
+        /* ===== BANNER ===== */
+        .banner {
+            height: 60vh;
+            background: linear-gradient(
+                rgba(0, 0, 0, 0.60),
+                rgba(0, 0, 0, 0.60)
+            ),
+            url("https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=1200&q=60");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===== PRODUCT SECTION ===== */
+        .product-img {
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            transition: transform 0.3s ease;
+        }
+        .product-img:hover {
+            transform: scale(1.02);
+        }
+        .product-title {
+            font-weight: 700;
+            font-size: 2rem;
+            color: #1a1a1a;
+        }
+        .product-desc {
+            color: #555;
+            line-height: 1.8;
+        }
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #8b0000;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-red {
+            background-color: #8b0000;
+            color: white;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        .btn-red:hover {
+            background-color: #6b0000;
+            color: white;
+            transform: translateY(-2px);
+        }
+        .btn-outline-red {
+            border: 2px solid #8b0000;
+            color: #8b0000;
+            background: transparent;
+            padding: 10px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-outline-red:hover {
+            background-color: #8b0000;
+            color: white;
+        }
+
+        /* ===== BACK LINK ===== */
+        .t-none {
+            text-decoration: none;
+            color: #8b0000;
+            font-weight: 600;
+        }
+        .t-none:hover {
+            color: #6b0000;
+        }
+
+        /* ===== REKOMENDASI ===== */
+        .rekomendasi-section {
+            background-color: #f5f5f5;
+        }
+        .rekomendasi-section .img-thumbnail {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            padding: 0;
+            overflow: hidden;
+        }
+        .rekomendasi-section .img-thumbnail:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.15);
+        }
+        .rekomendasi-section h2 {
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        /* ===== FOOTER SUBSCRIBE ===== */
+        .footer {
+            background-color: #1a1a1a;
+        }
+        .social-icon {
+            color: white;
+            font-size: 1.8rem;
+            text-decoration: none;
+            transition: color 0.2s, transform 0.2s;
+        }
+        .social-icon:hover {
+            color: #f5c842;
+            transform: scale(1.2);
+        }
+
+        /* ===== FOOTER BOTTOM ===== */
+        footer.bg-dark a:hover {
+            color: #f5c842 !important;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-nav shadow-lg fixed-top">
+        <div class="container-fluid mx-4">
+            <a class="navbar-brand" href="#">Famoo Parfum</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="index.html">Halaman Utama</a>
+                    <a class="nav-link active" aria-current="page" href="produk.html">Produk</a>
+                    <a class="nav-link" href="promo.html">Promo</a>
+                    <a class="nav-link" href="keranjang.html">Keranjang</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Banner -->
+    <div class="banner">
+        <div class="text-center">
+            <h1 class="text-white fw-bold display-4 mb-2">Famoo Parfum</h1>
+            <p class="text-white-50 fs-5">Temukan aroma yang cocok denganmu.</p>
+        </div>
+    </div>
+
+    <!-- Product Detail -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <p>
+                <a href="produk.html" class="t-none">
+                    <i class="bi bi-arrow-left-circle-fill me-1"></i> Kembali ke Produk
+                </a>
+            </p>
+            <div class="row align-items-center mt-3">
+                <div class="col-md-5 col-lg-4 mb-4 mb-md-0">
+                    <img src="elen.png" class="img-fluid product-img w-100" alt="Elen Parfum">
+                </div>
+                <div class="col-md-6 offset-md-1 col-lg-7">
+                    <h1 class="product-title">Elen</h1>
+                    <p class="product-desc mt-3">
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo iste sequi perferendis, maxime libero assumenda eligendi fuga, dolore aliquid, facere iusto neque commodi dignissimos consequatur voluptate aspernatur excepturi temporibus culpa.
+                    </p>
+                    <div class="product-price mt-3">Rp 35.000</div>
+                    <div class="d-flex gap-3 mt-4">
+                        <button class="btn btn-red">
+                            <i class="bi bi-bag-fill me-1"></i> Beli Sekarang
+                        </button>
+                        <button class="btn btn-outline-red">
+                            <i class="bi bi-cart-plus me-1"></i> Tambah Keranjang
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Produk Rekomendasi -->
+    <div class="container-fluid py-5 rekomendasi-section">
+        <div class="container">
+            <h2 class="text-center mb-5">Produk Rekomendasi</h2>
+            <div class="row justify-content-center">
+                <div class="col-6 col-sm-6 col-md-3 col-lg-2 mb-3">
+                    <a href="Detail6.html">
+                        <img src="dreams.png" class="img-fluid img-thumbnail" alt="Dreams">
+                    </a>
+                </div>
+                <div class="col-6 col-sm-6 col-md-3 col-lg-2 mb-3">
+                    <a href="Detail7.html">
+                        <img src="Famoo Pure Honey Nectar.png" class="img-fluid img-thumbnail" alt="Famoo Pure Honey Nectar">
+                    </a>
+                </div>
+                <div class="col-6 col-sm-6 col-md-3 col-lg-2 mb-3">
+                    <a href="Detail8.html">
+                        <img src="Famoo Pure Honey Raw.png" class="img-fluid img-thumbnail" alt="Bloome">
+                    </a>
+                </div>
+                <div class="col-6 col-sm-6 col-md-3 col-lg-2 mb-3">
+                    <a href="Detail1.html">
+                        <img src="Noir.png" class="img-fluid img-thumbnail" alt="Elen">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subscribe Section -->
+    <div class="container-fluid py-5 footer">
+        <div class="container">
+            <h5 class="text-center text-light display-6 mb-5">Temui Kami</h5>
+            <div class="d-flex justify-content-center mb-5" style="gap: 70px;">
+                <a href="https://facebook.com/username" target="_blank" class="social-icon">
+                    <i class="bi bi-facebook"></i>
+                </a>
+                <a href="https://instagram.com/username" target="_blank" class="social-icon">
+                    <i class="bi bi-instagram"></i>
+                </a>
+                <a href="https://twitter.com/username" target="_blank" class="social-icon">
+                    <i class="bi bi-twitter-x"></i>
+                </a>
+                <a href="https://youtube.com/@username" target="_blank" class="social-icon">
+                    <i class="bi bi-youtube"></i>
+                </a>
+            </div>
+            <h5 class="text-center text-light display-6 mb-1">Subscribe</h5>
+            <p class="text-center text-light mb-3">Dapatkan informasi terbaru dari kami!</p>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Masukkan email Anda" aria-label="Email">
+                        <button class="btn btn-warning text-light fw-semibold">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container">
+            <div class="row text-center text-md-start">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5 class="fw-bold" style="color:#f5c842">Famoo Parfum</h5>
+                    <p class="small">Menyediakan berbagai aroma khusus dan tentunya spesial untuk Anda.</p>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5 class="fw-bold mb-3">Navigasi</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-light text-decoration-none">Beranda</a></li>
+                        <li><a href="produk.html" class="text-light text-decoration-none">Produk</a></li>
+                        <li><a href="promo.html" class="text-light text-decoration-none">Promo</a></li>
+                        <li><a href="keranjang.html" class="text-light text-decoration-none">Keranjang</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5 class="fw-bold">Kontak</h5>
+                    <ul class="list-unstyled small">
+                        <li class="text-light">Alamat: Jl. Benteng Pancasila No. 56, Mojokerto</li>
+                        <li class="text-light">Telepon: 0858-0827-4036</li>
+                        <li class="text-light">Email: famooofficial@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4 mb-3">
+            <p class="text-center text-light small mb-0">
+                &copy; 2026 Famoo Parfum. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
